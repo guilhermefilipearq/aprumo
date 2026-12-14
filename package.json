@@ -1,0 +1,20 @@
+{
+  "name": "aprumo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "www": "rm -rf www && mkdir www && cp index.html storage-sync.js manifest.webmanifest *.png www/",
+    "sync": "npm run www && npx cap sync",
+    "icons": "npx capacitor-assets generate --android --ios --iconBackgroundColor '#e8590c' --assetPath assets",
+    "android": "npm run sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}
